@@ -4,6 +4,8 @@ Express + TypeScript + Mongoose anti-theft backend. Read
 [docs/architecture.md](docs/architecture.md) before changing anything;
 [docs/README.md](docs/README.md) indexes every other doc.
 
+`docs/CONTACT_FORM_EMAIL.md` explains how contact form email is sent (ZeptoMail over HTTPS; SMTP is blocked on the droplet).
+
 ## Commands
 
 | Command | Does |
