@@ -130,6 +130,9 @@ describe('MAIL_DRIVER', () => {
     // '' simulates unset (see note above about dotenv)
     process.env.NODE_ENV = '';
     process.env.JWT_ACCESS_SECRET = 'some-real-secret';
+    // An unset NODE_ENV demands the seed too; without it this passes only on
+    // a machine whose .env happens to carry one (CI has none).
+    process.env.PACK_SIGNING_SEED = 'a'.repeat(64);
     const config = loadConfig() as { isDevelopment: boolean; nodeEnv: string };
     expect(config.nodeEnv).toBe('development'); // legacy default label
     expect(config.isDevelopment).toBe(false); // but not treated as dev for leaks
