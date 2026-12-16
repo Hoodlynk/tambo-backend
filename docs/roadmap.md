@@ -1,7 +1,15 @@
 # Build plan & status
 
 The single source of truth for where the backend is and what comes next.
-Last updated: 2026-11-21 (deploy unit).
+Last updated: 2026-12-14 (release-first order and the ownership transfer).
+
+**Owner direction 2026-12-14:** release 1.1 reaches Google Play first, then
+ownership moves from Hoodlynk to Divergent Networks. The order (R1 to R8) and
+the transfer list (T1 to T7) are in
+[program-2026-11.md](program-2026-11.md), section "Owner direction and the
+release-first order". From this repo it needs: account deletion and data
+export, a raised legal version when the texts name Divergent Networks, and
+the deploy (owner) once the work is complete.
 
 **Active program (approved 2026-11-13)**: [program-2026-11.md](program-2026-11.md),
 backend sessions B1 snapshots (✅) → B2 remote commands (✅) → B3 partner tenancy +

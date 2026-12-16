@@ -111,6 +111,76 @@ and account deletion move up.
 | 11 | iOS (M3d, M4) | as the tables below | Apple account and Codemagic setup can start earlier; they have lead time |
 | 12 | Partner track: App Widget, runtime theming, claim flow, Play Integrity, integration guide | as the tables below | Starts when W6 names a first partner |
 
+## Owner direction and the release-first order (2026-12-14)
+
+Owner, 2026-12-14: the latest work must **land on Google Play first**; after
+that the product moves, carefully, from Hoodlynk's ownership (Play Console
+account, GitHub organisation, legal texts) to **Divergent Networks**, which
+now owns the app. The transfer is not the main job and starts only after the
+release is out.
+
+State found the same day:
+
+- Nothing has moved since 2026-11-29. `api.tambo-app.com` still runs the old
+  build (`/api/v1/plan`, `/client/config`, `/legal`, `/openapi.json` all 404).
+  The M3a device check is paused with three of five tests left.
+- Backend CI has been red since 2026-11-16: one `config.test.ts` case passed
+  only where a local `.env` carried `PACK_SIGNING_SEED`. Fixed in the working
+  tree 2026-12-14.
+- The app at `HEAD` cannot be released against `main` as it is: it sends
+  `X-Client-*`, so it gets the `200 { challenge }` login its `LoginScreen`
+  does not read, and it never calls `POST /legal/accept`, so enrolment answers
+  `403 legal_acceptance_required` and the phone sends no evidence.
+- The only test phone carries a debug build that talks to localhost and is
+  unprotected meanwhile.
+
+**Platform priority: Android, then iOS.** The listing is live on an old
+build, failed-unlock detection and snapshots exist only on Android, and iOS
+cannot be built on this Mac. For iOS only the lead-time items start now, and
+they start under Divergent Networks so nothing has to be transferred later.
+
+Release 1.1 is the hardening already written plus what Play and `main`
+require, and no new feature. Steps 4 to 12 of the 2026-11-21 order follow it.
+
+Owner answers, 2026-12-15: the Play Console login is held by **Tom of
+Hoodlynk Technologies**, so every upload, declaration and the later transfer
+goes through him (whether `tabo.keystore` is the key Play accepts is still to
+be asked of him); the **deploy waits until the work is complete**; the **ODPC
+registration is in Divergent Networks' name**, while the published privacy
+policy names Hoodlynk Innovations as the publisher, so the legal texts are
+corrected in 1.1 and not left for the transfer. The earlier chat sessions
+were re-read the same day: every owner instruction in them is already in
+this file, and nothing was outstanding beyond it.
+
+| # | Step | Who | Model / effort |
+|---|---|---|---|
+| R1 | Commit the CI fix and the app's manifest fix; push all three repos | session | none |
+| R2 | Finish the M3a device check on the Samsung (airplane mode, reboot before unlock, One UI sleeping apps) | owner + session | Opus 5.5 / high |
+| R3 | Release blockers in the app: login reads the `challenge` in a 200; legal acceptance recorded with `POST /legal/accept`; protection never shown "on" after a failed enrolment; fingerprint unlock closes a suspicious run (app DEFERRED 2.7) | session | Sonnet 5.5 / high |
+| R4 | Account deletion and data export, backend and app, plus the web deletion page Play asks for | session | Opus 5.5 / high |
+| R5 | Legal texts name Divergent Networks (T4 below), before the build that first records acceptance, so users are asked once and not twice | owner supplies the registered name, number and address; session | Sonnet 5.5 / medium |
+| R6 | Release pipeline: confirm with Tom which key Play accepts, signing secrets out of the repo, versionCode 8, target-API check, Data Safety and background-location declarations, listing text without the WhatsApp claim | session + Tom (Hoodlynk), who holds the Play Console | Opus 5.5 / medium |
+| R7 | Deploy `main` and run the smoke test ([deploy.md](deploy.md)). Owner, 2026-12-15: the deploy waits until the work above is complete | owner | none |
+| R8 | Theft drill on the Samsung against production, internal-testing track, then a staged rollout | owner + Tom + session | Fable 5.2 / high |
+
+Not in 1.1: push (no Firebase project yet), snapshots, remote commands,
+billing, the UI pass. The UI pass moves behind the release.
+
+### Ownership transfer to Divergent Networks (after 1.1 is live)
+
+Kept apart from the release on purpose: no account, key or legal text changes
+while a build is in review.
+
+| # | Item | Note |
+|---|---|---|
+| T1 | Inventory of every account and who holds it | Play Console, GitHub (`Hoodlynk/tambo-backend`, `Hoodlynk/tambo_website`), the `tambo-app.com` registrar, Cloudflare, Resend, Atlas, the API host, the support mailbox. Not known from the repos |
+| T2 | Divergent Networks Play developer account, organisation-verified | Google's verification has lead time; start it during the release work |
+| T3 | Play app transfer, Hoodlynk account to Divergent Networks account | Package name, installs, reviews and the app-signing key stay with the app. Service accounts and API links do not, so the billing and Play Integrity credentials are created in the new account. Read Google's transfer checklist on the day; this row is from memory |
+| T4 | Legal texts (**moved into release 1.1 as R5**) | The privacy policy and terms on the website name Hoodlynk Innovations as publisher and still carry unfilled `[registered company name and number]` placeholders. New texts name Divergent Networks, which holds the ODPC registration (owner, 2026-12-15), and the version in `config.legal` is raised |
+| T5 | GitHub repo transfers to `Divergent-Networks-Limited` | The app repo is already there. Update remotes, CI secrets and `BACKEND-CONTRACT.md` |
+| T6 | Listing developer name, contact address, website publisher (`lib/site.ts`, `StructuredData.tsx`) | Same day as T3 |
+| T7 | New accounts are opened under Divergent Networks from the start | Firebase (asked of Tom on 2026-11-21, still open), Apple Developer, Codemagic. A Firebase project is baked into the build, so moving it later costs a release |
+
 ## Model per session (assigned 2026-11-16)
 
 Owner rule: every session names its Claude model before it starts, so no
