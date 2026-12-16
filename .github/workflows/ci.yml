@@ -36,7 +36,12 @@ jobs:
       - name: Tests (with coverage ratchet)
         run: npm run test:coverage
 
+      # Generating the spec loads the config, which refuses to start without
+      # secrets unless NODE_ENV is explicitly development or test. The runner
+      # has no .env, and the spec needs no secret.
       - name: OpenAPI spec is in sync with the code
+        env:
+          NODE_ENV: development
         run: |
           npm run openapi
           git diff --exit-code openapi/ \
