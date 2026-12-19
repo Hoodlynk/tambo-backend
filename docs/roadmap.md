@@ -1,7 +1,7 @@
 # Build plan & status
 
 The single source of truth for where the backend is and what comes next.
-Last updated: 2026-12-14 (release-first order and the ownership transfer).
+Last updated: 2026-12-19 (paused by the owner; R1 done, R2 next).
 
 **Owner direction 2026-12-14:** release 1.1 reaches Google Play first, then
 ownership moves from Hoodlynk to Divergent Networks. The order (R1 to R8) and

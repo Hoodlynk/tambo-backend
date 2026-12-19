@@ -166,6 +166,14 @@ this file, and nothing was outstanding beyond it.
 Not in 1.1: push (no Firebase project yet), snapshots, remote commands,
 billing, the UI pass. The UI pass moves behind the release.
 
+**Paused by the owner, 2026-12-19.** R1 is done (2026-12-16): all three
+repos are pushed, and CI is green here after two fixes that only showed on a
+runner with no `.env` (a `config.test.ts` case, and `NODE_ENV` for the spec
+step). Nothing is running, nothing is uncommitted and nothing is deployed:
+production is still the old build. The next unit is R2, the M3a device check;
+its baton, and what the session needs from the owner and from Tom to resume,
+is `../tambo-mobile-app/docs/NEXT-SESSION.md`.
+
 ### Ownership transfer to Divergent Networks (after 1.1 is live)
 
 Kept apart from the release on purpose: no account, key or legal text changes
